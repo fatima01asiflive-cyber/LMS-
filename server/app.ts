@@ -1,11 +1,11 @@
 require("dotenv").config();
 
 import type { NextFunction, Request, Response } from "express";
-const express = require("express");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
-const { ErrorMiddleware } = require("./middleware/error");
-
+ export const express = require("express");
+import  cors = require("cors");
+import  cookieParser = require("cookie-parser");
+import { ErrorMiddleware } from "./middleware/error" ;
+import userRouter from "./routes/user.route";
 const app = express();
 
 //body parser
@@ -20,6 +20,10 @@ app.use(
     origin: process.env.ORIGIN,
   }),
 );
+
+//routes
+app.use("/api/v1", userRouter);
+
 
 //testing api
 app.get("/test", (_req: Request, res: Response) => {
