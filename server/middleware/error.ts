@@ -29,7 +29,7 @@ export const ErrorMiddleware = (
 
   //JWT expire error
   if (err.name === "TokenExpiredError") {
-    const message = `JSON Web Token is expired, try again`;
+    const message = `JSON Web Token has expired. Request a new token and try again`;
     err = new ErrorHandler(message, 400);
   }
 
